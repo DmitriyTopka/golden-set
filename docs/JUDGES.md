@@ -10,6 +10,7 @@ Time needed: about 3 minutes to install, about 10 minutes to try everything with
 
 - One Atlassian Cloud site with **Jira Service Management** and **Confluence**.
 - A service project and a Confluence space you can use for testing. The demo data adds 6 help articles and 80 resolved requests, so please do not use a real project.
+- If you make a new service project for this, create it in Jira (Projects > Create project). A project created through the REST API can end up without a service desk behind it, and then neither Queues nor Golden Set appear.
 - You need to be a project administrator of that service project. To get demo customers on example.com addresses you also need to be a Jira admin; otherwise the demo requests are raised for the project's own customers (see "Demo data" below).
 - Rovo is optional. Everything except the chat agent and Evaluations works without it.
 
@@ -34,8 +35,8 @@ If the page says "Installation failed" in Jira, wait a minute and try again. We 
 6. Back in Golden Set, reload the page (or pick the article and press **Check now**). Section **3. Article changes** says that 12 golden answers depend on this page and 8 are likely outdated, shows the change "30 days -> 14 days" and a suggested new answer for each.
    Two answers get no suggestion and are marked **Needs a person**: the smartwatch that "arrived about three weeks ago" and the keyboard "delivered 25 days ago". With 30 days both customers were in time, with 14 they are not, so changing only the number would flip the verdict.
 7. In Confluence, the line under the article title shows the Golden Set count: "Golden Set: 8 of 12 answers may be outdated". Look at it now. Then come back to Golden Set and rewrite the smartwatch answer with **Edit**: it moves to Re-check, and the Confluence line drops to "7 of 12".
-8. Press **Download re-test CSV** if you want the dataset, then **Apply suggested answers and accept edit**. A green line confirms how many answers were updated; section 3 goes back to "No article has changed", and the Confluence line now says "Golden Set: 12 answers depend on this page". **Put it back to 30 days** stays available, so you can run the edit again.
-9. When you are done, **Remove demo data** in section 2 deletes the 80 demo requests, puts Returns policy back to 30 days and clears the golden set. The 6 help articles stay in Confluence (Golden Set has no right to delete pages); delete them there if you don't need them.
+8. Press **Download re-test CSV** if you want the dataset, then **Apply 6 suggested answers and accept edit** (8 outdated, minus the 2 that need a person). A green line confirms "6 answers updated"; section 3 goes back to "No article has changed", and the Confluence line now says "Golden Set: 12 answers depend on this page". **Put it back to 30 days** stays available, so you can run the edit again.
+9. When you are done, press **Remove demo data** in section 2, then press it again when it says "Click again to delete the 80 demo requests". It takes about half a minute, deletes the 80 demo requests, puts Returns policy back to 30 days and clears the golden set. The 6 help articles stay in Confluence (Golden Set has no right to delete pages); delete them there if you don't need them.
 
 ### With Rovo (optional)
 

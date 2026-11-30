@@ -25,13 +25,13 @@ See which support answers break when you edit a help article. It predicted all 8
 
 **The proof.** Before any test ran, Golden Set flagged 8 of the 12 answers that rely on Returns policy. Rovo Agent Evaluations then failed exactly those 8: 92% before the edit, 33% after it, 75% after the suggested fixes. The three that still fail are the two answers Golden Set handed to a person and one question the article never covered.
 
-**Checked by someone else.** Another Codegeist entrant installed Golden Set on their own site and caught a miscount: 18 requests rejected instead of 15. We traced it and fixed it. They rescanned the same project and got the numbers from our guide, 80 read, 15 rejected, 5 duplicates, 50 pairs, then 12 and 8 on the demo edit ([their post on the Atlassian developer forum](https://community.developer.atlassian.com/t/103885/10)).
+**Checked by someone else.** Another Codegeist entrant installed Golden Set on their own site and caught a miscount: 18 requests rejected instead of 15. We traced it and fixed it. They rescanned the same project and got the numbers from our guide, 80 read, 15 rejected, 5 duplicates, 50 pairs, then 12 and 8 on the demo edit ([their post on the Atlassian developer forum](https://community.developer.atlassian.com/t/103885/10)). Two more entrants ran the guide later. Oleg found a second answer that should have gone to a person, a keyboard "delivered 25 days ago"; we fixed it and he confirmed the fix on his own site ([issue #1](https://github.com/DmitriyTopka/golden-set/issues/1)). Faiq built a fresh service project and got the same numbers, with both answers marked Needs a person ([his notes](https://codegeist2026.devpost.com/forum_topics/46002)).
 
 **What you will see in three minutes.** Load the demo data, scan, press **Make the demo edit**, and the 8 answers at risk appear with a suggested fix for each.
 
 **What it costs.** It works without Rovo. No LLM runs on our side and the app calls no outside service, so the scan, the edit check, the Confluence line and the CSV cost you nothing to try. Rovo is needed only for the agent, the MCP tools and the Evaluations run.
 
-**The video, by chapter.** 0:00 a help article changes from 30 to 14 days · 0:21 what the edit broke, and the one answer Golden Set refuses to guess · 1:04 the prediction checked in Rovo Evaluations (92%, 33%, 83%) · 1:29 the Golden Set agent in Rovo chat · 1:41 where the golden answers come from · 2:03 how it works
+**The video, by chapter.** 0:00 a help article changes from 30 to 14 days · 0:21 what the edit broke, and the one answer Golden Set refuses to guess · 1:04 the prediction checked in Rovo Evaluations · 1:29 the Golden Set agent in Rovo chat · 1:41 where the golden answers come from · 2:03 how it works
 
 ## Inspiration
 
