@@ -19,7 +19,7 @@ It builds a set of verified question and answer pairs from your resolved service
 In this demo:
 0:00 A help article changes from 30 to 14 days
 0:21 What the edit broke, and the one answer Golden Set refuses to guess
-1:04 Prediction checked in Rovo Evaluations: 92% before the edit, 33% after, 83% after the fixes
+1:04 Prediction checked in Rovo Evaluations
 1:29 The Golden Set agent in Rovo chat
 1:41 Where the golden answers come from
 2:03 How it works
