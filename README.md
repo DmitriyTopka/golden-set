@@ -10,7 +10,7 @@ Demo video (2:27): https://youtu.be/FUgnW8DuiIU
 
 Built for Atlassian Codegeist 2026.
 
-**The proof.** Before any test ran, Golden Set flagged 8 of the 12 answers that rely on the Returns policy article. Rovo Agent Evaluations on the same 12 questions then failed exactly those 8: 11 of 12 passed before the edit (92%), 4 of 12 after it (33%), 9 of 12 after the suggested fixes (75%). The three that still fail are the two answers Golden Set handed to a person and one question the article never covered. You can check the 12 and the 8 without installing anything: run `node tools/demo.mjs`. Demo data is synthetic (Northwind Gear, a fictional shop).
+**The proof.** Before any test ran, Golden Set flagged 8 of the 12 answers that rely on the Returns policy article. Rovo Agent Evaluations on the same 12 questions then failed exactly those 8: 11 of 12 passed before the edit (92%), 4 of 12 after it (33%), 9 of 12 after the suggested fixes (75%). A simple rule that flags every answer tied to the edited page would have raised 12 alarms, 4 of them false. The three that still fail are the two answers Golden Set handed to a person and one question the article never covered. You can check the 12 and the 8 without installing anything: run `node tools/demo.mjs`. Demo data is synthetic (Northwind Gear, a fictional shop).
 
 **Checked by someone else.** Another Codegeist entrant installed Golden Set on their own site and caught a miscount: 18 requests rejected instead of 15. We traced it and fixed it. They rescanned the same project and got the numbers from our guide, 80 read, 15 rejected, 5 duplicates, 50 pairs, then 12 and 8 on the demo edit ([their post on the Atlassian developer forum](https://community.developer.atlassian.com/t/103885/10)).
 
