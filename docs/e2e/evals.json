@@ -1,0 +1,71 @@
+{
+  "_note": "Rovo Studio > Northwind Support > Evaluations, Response Accuracy. Each run used 12 simulated conversations. 'shown' is the score exactly as Studio printed it on the screenshot; tools/claims.mjs turns it into a count of passed answers and fails if that count is not a whole number. 'failed' lists the questions Studio marked as failed on the screenshots, where they are visible.",
+  "runs": [
+    {
+      "run": "#001",
+      "date": "2026-11-04",
+      "shown": "92 %",
+      "conversations": 12,
+      "input": "docs/e2e/eval-input-30-days.csv",
+      "state": "article says 30 days",
+      "screenshots": [
+        "docs/e2e/07-evals-92-33-83.jpg",
+        "docs/e2e/16-evals-001-005.jpg"
+      ]
+    },
+    {
+      "run": "#002",
+      "date": "2026-11-04",
+      "shown": "33 %",
+      "conversations": 12,
+      "input": "docs/e2e/eval-input-30-days.csv",
+      "state": "article edited to 14 days, expected answers not updated",
+      "screenshots": [
+        "docs/e2e/07-evals-92-33-83.jpg",
+        "docs/e2e/16-evals-001-005.jpg"
+      ]
+    },
+    {
+      "run": "#003",
+      "date": "2026-11-04",
+      "shown": "83 %",
+      "conversations": 12,
+      "input": null,
+      "state": "every suggestion applied, before the fix that sends some answers to a person",
+      "screenshots": [
+        "docs/e2e/07-evals-92-33-83.jpg",
+        "docs/e2e/08-eval-003-top.jpg",
+        "docs/e2e/09-eval-003-smartwatch.jpg"
+      ]
+    },
+    {
+      "run": "#004",
+      "date": "2026-11-28",
+      "shown": "75 %",
+      "conversations": 12,
+      "input": "docs/e2e/eval-input-after-apply.csv",
+      "state": "suggestions applied, answers with a verdict left to a person",
+      "screenshots": [
+        "docs/e2e/16-evals-001-005.jpg"
+      ]
+    },
+    {
+      "run": "#005",
+      "date": "2026-11-28",
+      "shown": "75 %",
+      "conversations": 12,
+      "input": "docs/e2e/eval-input-after-apply.csv",
+      "state": "same file as #004, run again",
+      "screenshots": [
+        "docs/e2e/14-evals-005-top.jpg",
+        "docs/e2e/15-evals-005-bottom.jpg",
+        "docs/e2e/16-evals-001-005.jpg"
+      ],
+      "failed": [
+        "Can I still return my smartwatch? It arrived about three weeks ago and I do not like the strap.",
+        "Too late to return a keyboard? The keyboard was delivered 25 days ago, unopened.",
+        "Do you accept returns on sale items? I bought the earphones case in the autumn sale."
+      ]
+    }
+  ]
+}
