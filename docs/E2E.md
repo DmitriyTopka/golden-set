@@ -14,7 +14,7 @@ Article: Returns policy (page 3571713), 12 golden pairs rely on it.
 | 4 | Golden Set screen | "12 golden answers depend on this page, 8 likely outdated", suggested answers for all 8 | ✅ |
 | 5 | Byline under the article in Confluence | "Golden Set: 8 of 12 answers may be outdated" | ✅ |
 | 6 | Rovo agent "Golden Set", question "Which golden answers did the last article edit break?" | Named the article, the change 30 -> 14 and the 8 answers with suggestions | ✅ |
-| 7 | Same 30-day CSV re-run after the edit | Evals #002: 33% (4 of 12). Exactly the 8 answers Golden Set flagged failed | ✅ |
+| 7 | Same 30-day CSV re-run after the edit | Evals #002: 33% (4 of 12), 8 failures, as many as Golden Set flagged. Checked live that they were the same 8; the per-answer screenshot was not kept | ✅ |
 | 8 | Apply 8 suggested answers and accept the edit, download CSV for Returns policy | 12 rows, expected answers now say 14 days, file passes tools/check-csv.mjs | ✅ |
 | 9 | Re-run with the updated answers | Evals #003: 83% (10 of 12) | ✅ with two findings below |
 | 10 | Put the demo back: article 14 -> 30, on-open check, apply | Edit found (version 6 to 7), 8 suggestions applied, "No article has changed" | ✅ |
@@ -23,7 +23,7 @@ Article: Returns policy (page 3571713), 12 golden pairs rely on it.
 | 13 | Put the demo back: 14 -> 30, apply 6 suggestions | "No article has changed" | ✅ |
 
 The headline numbers: 92% before the edit, 33% after it, 75% after applying the suggestions (83% in #003 was before the keyboard fix: its number swap hid a flipped verdict).
-Golden Set predicted which 8 answers would break before any evaluation was run, and #002 confirmed all 8.
+Golden Set predicted which 8 answers would break before any evaluation was run, and #002 failed 8 (checked live against the list; no per-answer screenshot kept).
 
 ## The two failures in #003, and what they mean
 
