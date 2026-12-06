@@ -36,13 +36,18 @@ If the page says "Installation failed" in Jira, wait a minute and try again. We 
    Two answers get no suggestion and are marked **Needs a person**: the smartwatch that "arrived about three weeks ago" and the keyboard "delivered 25 days ago". With 30 days both customers were in time, with 14 they are not, so changing only the number would flip the verdict.
 7. In Confluence, the line under the article title shows the Golden Set count: "Golden Set: 8 of 12 answers may be outdated". Look at it now. Then come back to Golden Set and rewrite the smartwatch answer with **Edit**: it moves to Re-check, and the Confluence line drops to "7 of 12".
 8. Press **Download re-test CSV** if you want the dataset, then **Apply 6 suggested answers and accept edit** (8 outdated, minus the 2 that need a person). A green line confirms "6 answers updated"; section 3 goes back to "No article has changed", and the Confluence line now says "Golden Set: 12 answers depend on this page". **Put it back to 30 days** stays available, so you can run the edit again.
-9. When you are done, press **Remove demo data** in section 2, then press it again when it says "Click again to delete the 80 demo requests". It takes about half a minute, deletes the 80 demo requests, puts Returns policy back to 30 days and clears the golden set. The 6 help articles stay in Confluence (Golden Set has no right to delete pages); delete them there if you don't need them.
 
 ### With Rovo (optional)
 
+Do this before you remove the demo data: **Remove demo data** clears the golden set, and the agent then has nothing to report.
+
 - Open Rovo chat, pick the **Golden Set** agent and ask: "Which golden answers did the last article edit break?", "Show the golden answers for Returns policy" or "Give me the re-test CSV for Returns policy". The agent only reads; it shows what you could see yourself in Jira.
 - Golden Set is also an MCP server. In Rovo Studio, create or open a custom agent, press **Add tools** and pick **golden-set-app** in the list of connected apps: you get the same three read-only tools (list-article-impacts, get-article-pairs, get-retest-csv). To use them from an outside MCP client, a site admin first turns on external MCP exposure for Golden Set in Atlassian Administration (Apps > Sites > your site > Connected apps); the endpoint is https://mcp.atlassian.com/forge/c4b582c2-566a-4180-9837-2917cd0f3d87. For third-party agents there is an open-source skill file, skills/golden-set/SKILL.md, that explains when to call each tool.
-- In Rovo Studio, open your support agent, **Evaluation > Create dataset**, upload the CSV and run **Response accuracy**. In our run the same 12 questions scored 92% before the edit and 33% after it: the 8 failures were the 8 answers Golden Set had flagged. After we applied the suggestions the score went back up to 75%: the three answers still failing are the two marked Needs a person, until someone rewrites them, and a question the article never covered.
+- In Rovo Studio, open your support agent, **Evaluation > Create dataset**, upload the CSV and run **Response accuracy**. In our run the same 12 questions scored 92% before the edit and 33% after it: 8 answers failed, as many as Golden Set had flagged. After we applied the suggestions the score went back up to 75%: the three answers still failing are the two marked Needs a person, until someone rewrites them, and a question the article never covered.
+
+### When you are done
+
+Press **Remove demo data** in section 2, then press it again when it says "Click again to delete the 80 demo requests". It takes about half a minute, deletes the 80 demo requests, puts Returns policy back to 30 days and clears the golden set. The 6 help articles stay in Confluence (Golden Set has no right to delete pages); delete them there if you don't need them.
 
 ## Demo data
 

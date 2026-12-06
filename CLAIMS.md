@@ -85,5 +85,5 @@ The published headline uses #001, #002 and #005: 11 of 12 (92%), 4 of 12 (33%), 
 
 - That the app gives the same numbers on another site. Other entrants installed it and posted their results;
   those are their claims, linked from the Devpost page, not files in this repo.
-- That run #002 failed exactly the flagged answers. We checked that live on 04.11; the per-answer screenshot of #002 was not kept.
+- That run #002 failed exactly the flagged answers. We checked that live on 04.11. [08-eval-002-eight-failures.jpg](docs/devpost-gallery/08-eval-002-eight-failures.jpg) shows 6 of the 12 rows: the 5 failures in view are flagged answers and the one pass is not; the other 6 rows are not on the screenshot.
 - Rovo credits used by the runs. Studio does not show them.

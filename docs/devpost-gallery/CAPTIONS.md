@@ -10,5 +10,5 @@
 | 05-needs-a-person.png | Close-up: why Golden Set refuses to guess on time-dependent answers. |
 | 06-rovo-agent-chat.jpg | The Golden Set agent in Rovo chat names the article, the change and the answers at risk. |
 | 07-evals-92-33-83.jpg | Rovo Evaluations, same 12 questions: #001 92%, #002 33% after the edit, #003 83% before the keyboard fix (75% after it). |
-| 08-eval-002-eight-failures.jpg | Run #002: the 8 failures are the 8 answers Golden Set flagged before the run. |
+| 08-eval-002-eight-failures.jpg | Run #002: 8 of 12 failed, as many as Golden Set flagged before the run. The five failures in view are all flagged answers. |
 | 09-mcp-inspector.jpg | The official MCP Inspector connected to the app through mcp.atlassian.com: three read-only tools, and get-article-pairs returns the 12 golden answers for Returns policy. |
