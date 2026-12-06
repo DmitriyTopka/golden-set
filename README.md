@@ -6,7 +6,7 @@ Golden Set is a Forge app for Jira Service Management, Confluence and Rovo. It r
 
 No LLM runs on our side. Selection, linking and the edit check are deterministic, so they cost nothing and give the same result every time.
 
-Demo video (2:27): https://youtu.be/FUgnW8DuiIU
+Demo video (4:33): https://youtu.be/zeoJLwKTp4s
 
 Built for Atlassian Codegeist 2026.
 

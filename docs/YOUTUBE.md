@@ -1,6 +1,6 @@
 # YouTube upload: Golden Set demo
 
-File: golden-set/video/golden-set-demo.mp4 (2:27, 1920x1080).
+File: golden-set/video/golden_set_demo_v2.mp4 (4:33, 1920x1080, English subtitles burned in). Live: https://youtu.be/zeoJLwKTp4s.
 
 Visibility: **Public** (the rules require public, not unlisted).
 Audience: "No, it's not made for kids".
@@ -18,11 +18,13 @@ It builds a set of verified question and answer pairs from your resolved service
 
 In this demo:
 0:00 A help article changes from 30 to 14 days
-0:21 What the edit broke, and the one answer Golden Set refuses to guess
-1:04 Prediction checked in Rovo Evaluations
-1:29 The Golden Set agent in Rovo chat
-1:41 Where the golden answers come from
-2:03 How it works
+0:31 Why it matters: the Air Canada case
+0:53 What the edit broke, and the two answers Golden Set refuses to guess
+1:50 Prediction checked in Rovo Agent Evaluations
+2:42 The Golden Set agent in Rovo chat
+3:14 Where the golden answers come from
+3:42 How it works
+4:03 Every number in the repo
 
 All data in the demo is synthetic (Northwind Gear, a fictional shop).
 

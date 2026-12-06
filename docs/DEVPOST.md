@@ -33,7 +33,7 @@ See which support answers break when you edit a help article. It flagged 8 answe
 
 **What it costs.** It works without Rovo. No LLM runs on our side and the app calls no outside service, so the scan, the edit check, the Confluence line and the CSV cost you nothing to try. Rovo is needed only for the agent, the MCP tools and the Evaluations run.
 
-**The video, by chapter.** 0:00 a help article changes from 30 to 14 days · 0:21 what the edit broke, and the one answer Golden Set refuses to guess · 1:04 the prediction checked in Rovo Evaluations · 1:29 the Golden Set agent in Rovo chat · 1:41 where the golden answers come from · 2:03 how it works
+**The video, by chapter.** 0:00 a help article changes from 30 to 14 days · 0:31 why it matters: the Air Canada case · 0:53 what the edit broke, and the two answers Golden Set refuses to guess · 1:50 the prediction checked in Rovo Agent Evaluations · 2:42 the Golden Set agent in Rovo chat · 3:14 where the golden answers come from · 3:42 how it works · 4:03 every number in the repo
 
 ## Inspiration
 
@@ -126,7 +126,7 @@ When you are done, **Remove demo data** in section 2 deletes the demo requests, 
 
 Full guide: docs/JUDGES.md in the repository: install, one-click demo data, a 10 minute walkthrough with the numbers you should see, and why each permission is needed.
 
-Demo video: https://youtu.be/FUgnW8DuiIU (public on YouTube).
+Demo video: https://youtu.be/zeoJLwKTp4s (public on YouTube).
 
 ## Built with
 
