@@ -151,6 +151,15 @@ export function commentUpdate(text) {
   };
 }
 
+let resolutionsCache = null;
+async function siteResolutions() {
+  // An empty list is not cached: the admin may add a resolution and press Load again in the same container.
+  if (resolutionsCache?.length) return resolutionsCache;
+  const list = await call('user', 'jira', route`/rest/api/3/resolution`);
+  resolutionsCache = Array.isArray(list) ? list : [];
+  return resolutionsCache;
+}
+
 async function transitionTo(key, wantDone, comment) {
   const seen = new Set();
   for (let hop = 0; hop < 4; hop += 1) {
@@ -162,8 +171,12 @@ async function transitionTo(key, wantDone, comment) {
     seen.add(step.to?.id);
     const body = { transition: { id: step.id } };
     if (step.to?.statusCategory?.key === 'done' && step.fields?.resolution) {
-      const first = step.fields.resolution.allowedValues?.[0];
-      body.fields = { resolution: first?.id ? { id: String(first.id) } : { name: 'Done' } };
+      // allowedValues can be missing on some screens, so fall back to the site's resolution list.
+      const first = step.fields.resolution.allowedValues?.[0] || (await siteResolutions())[0];
+      if (!first?.id) {
+        throw new Error('This Jira site has no resolutions, so a request cannot be resolved. Add one (for example "Done") in Jira settings > Work items > Resolutions, then press Load demo data again. It continues where it stopped.');
+      }
+      body.fields = { resolution: { id: String(first.id) } };
     }
     if (step === target && comment) body.update = commentUpdate(comment);
     await call('user', 'jira', route`/rest/api/3/issue/${key}/transitions`, { method: 'POST', body });

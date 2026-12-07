@@ -67,6 +67,7 @@ function Setup({ overview, onSaved }) {
         </label>
         <button disabled={!space} onClick={save}>Save</button>
       </div>
+      {spaces.length === 0 && <p className="muted">No Confluence spaces you can read were found. Create a space in Confluence (or ask for access to one), then reload this page.</p>}
       {error && <p className="error">{error}</p>}
     </section>
   );

@@ -3,8 +3,8 @@ import { route } from './forge.js';
 import { call } from './http.js';
 
 export async function listSpaces() {
-  const res = await call('app', 'confluence', route`/wiki/api/v2/spaces?limit=100&type=global`);
-  return (res?.results || []).map((s) => ({ id: String(s.id), key: s.key, name: s.name }));
+  const res = await call('app', 'confluence', route`/wiki/api/v2/spaces?limit=100&status=current`);
+  return (res?.results || []).filter((s) => !['personal', 'system', 'xflow_sample_space'].includes(s.type)).map((s) => ({ id: String(s.id), key: s.key, name: s.name }));
 }
 
 export async function spaceByKey(key) {

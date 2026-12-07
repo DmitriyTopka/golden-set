@@ -68,14 +68,18 @@ resolver.define('getOverview', async ({ context }) => {
   };
 });
 
+// Personal and system spaces are not where a team keeps help articles.
+const isTeamSpace = (s) => !['personal', 'system', 'xflow_sample_space'].includes(s.type);
+
 resolver.define('listSources', async ({ context }) => {
   await guard(context, 'admin');
   // Spaces are listed as the user, so an admin only picks from spaces they can read.
   const spaces = [];
   let cursor = null;
   do {
-    const res = await call('user', 'confluence', cursor ? route`/wiki/api/v2/spaces?limit=100&type=global&cursor=${cursor}` : route`/wiki/api/v2/spaces?limit=100&type=global`);
-    spaces.push(...(res?.results || []).map((s) => ({ id: String(s.id), key: s.key, name: s.name })));
+    // No type filter: new sites create spaces as "collaboration" or "knowledge_base", not "global".
+    const res = await call('user', 'confluence', cursor ? route`/wiki/api/v2/spaces?limit=100&status=current&cursor=${cursor}` : route`/wiki/api/v2/spaces?limit=100&status=current`);
+    spaces.push(...(res?.results || []).filter(isTeamSpace).map((s) => ({ id: String(s.id), key: s.key, name: s.name })));
     const next = res?._links?.next;
     cursor = next ? new URL(next, 'https://x').searchParams.get('cursor') : null;
   } while (cursor && spaces.length < 2000);
