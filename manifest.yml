@@ -36,6 +36,9 @@ modules:
         outdated, then list them with the suggested new answer. Use get-article-pairs to show the
         golden answers that rely on an article. Use get-retest-csv when the user wants to re-test
         an agent in Rovo Evaluations; give the CSV in a code block and say how to upload it.
+        Use draft-answer-fixes when the user asks what an edit broke and how to fix it: show each
+        draft next to the current answer, name the answers left to a person and why, then give the
+        CSV with the drafts so they can test the fix in Evaluations before accepting it.
 
         Only report what the actions return. Never invent requests, answers or numbers. You cannot
         change data; tell admins to accept edits on the Golden Set page in the service project.
@@ -44,10 +47,12 @@ modules:
         - Which golden answers did the last article edit break?
         - Show the golden answers for Returns policy
         - Give me the re-test CSV for Returns policy
+        - What did my edit to Returns policy break, and how do I fix it?
       actions:
         - list-article-impacts
         - get-article-pairs
         - get-retest-csv
+        - draft-answer-fixes
   rovo:mcp:
     - key: golden-set-mcp
       name: Golden Set
@@ -55,6 +60,7 @@ modules:
         - list-article-impacts
         - get-article-pairs
         - get-retest-csv
+        - draft-answer-fixes
   action:
     - key: list-article-impacts
       name: List article edits that affect golden answers
@@ -91,6 +97,19 @@ modules:
           type: string
           required: true
           description: Title of the help article that was edited.
+    - key: draft-answer-fixes
+      name: Draft fixes for answers an article edit broke
+      function: rovo-fix-drafts
+      actionVerb: GET
+      description: >
+        For an edited help article: draft fixes for the golden answers it broke, the ones a person must
+        rewrite, and a re-test CSV with the drafts. Read-only; an admin accepts on the Golden Set page.
+      inputs:
+        articleTitle:
+          title: Article title
+          type: string
+          required: false
+          description: Optional title of the edited help article, for example Returns policy.
   trigger:
     - key: article-updated
       function: on-page-updated
@@ -109,6 +128,8 @@ modules:
       handler: rovo.getArticlePairs
     - key: rovo-retest-csv
       handler: rovo.getRetestCsv
+    - key: rovo-fix-drafts
+      handler: rovo.getFixDrafts
     - key: check-all
       handler: scheduled.scheduledCheck
       timeoutSeconds: 300

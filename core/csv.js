@@ -26,6 +26,15 @@ export function toCsv(pairs, opts = {}) {
   return `${lines.join('\r\n')}\r\n`;
 }
 
+/**
+ * The re-test rows after an article edit, with each suggested answer swapped in for the old one.
+ * Answers without a suggestion (left to a person, or not outdated) keep their current text, so the
+ * file shows what the agent would be graded against if the admin applied the suggestions now.
+ */
+export function withSuggestions(affected) {
+  return affected.map((a) => ({ question: a.question, expected: a.suggestion || a.expected }));
+}
+
 export function chunk(items, size = CHUNK_SIZE) {
   const out = [];
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));

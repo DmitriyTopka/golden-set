@@ -26,8 +26,8 @@ Built for Atlassian Codegeist 2026.
 
 - **A queue page in your service project** (Queues > Golden Set): pick the knowledge base space, scan resolved requests, review the golden pairs, see article edits with suggested answers, accept or reject them, download re-test CSVs.
 - **A line under each Confluence article**, for example "Golden Set: 8 of 12 answers may be outdated". Counts only, never customer text.
-- **A Rovo agent** with three read-only actions: list-article-impacts, get-article-pairs, get-retest-csv.
-- **An MCP server** (rovo:mcp) with the same three tools, plus an open-source skill file for third-party agents: [skills/golden-set/SKILL.md](skills/golden-set/SKILL.md).
+- **A Rovo agent** with four read-only actions: list-article-impacts, get-article-pairs, get-retest-csv and draft-answer-fixes. Ask it "What did my edit to Returns policy break, and how do I fix it?" and it returns a draft for each broken answer, the ones a person must rewrite and why, and a re-test CSV with the drafts so you can run Evaluations on the fix before you accept it ([screenshot](docs/e2e/18-agent-draft-fixes.jpg)).
+- **An MCP server** (rovo:mcp) with the same four tools, plus an open-source skill file for third-party agents: [skills/golden-set/SKILL.md](skills/golden-set/SKILL.md).
 
 ## Try it
 
@@ -43,7 +43,7 @@ Our end-to-end run with Rovo Evaluations, 92% before the edit, 33% after it, 75%
 | `src/` | Forge side: resolvers, permission checks as the asking user, storage, the article check on every Confluence page update (with a five-minute safety net), Rovo actions, demo data loader. |
 | `static/ui/` | The queue page (Custom UI, React). |
 | `seed/` | Northwind Gear, a fictional shop: 6 help articles and 80 resolved requests, all synthetic. |
-| `test/` | 131 unit tests, including a set of messy real-world-like requests. |
+| `test/` | 134 unit tests, including a set of messy real-world-like requests. |
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ flowchart LR
   CHECK -->|diff of facts| IMPACT["likely outdated answers,<br/>suggested fixes,<br/>Needs a person"]
   IMPACT --> UI["Queue page<br/>static/ui"]
   IMPACT --> BYLINE["Line under the article<br/>'8 of 12 may be outdated'"]
-  IMPACT --> ROVO["Rovo agent and MCP server<br/>3 read-only tools"]
+  IMPACT --> ROVO["Rovo agent and MCP server<br/>4 read-only tools"]
   UI --> CSV["Re-test CSV for<br/>Rovo Agent Evaluations"]
 ```
 
