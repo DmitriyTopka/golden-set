@@ -92,3 +92,13 @@ Without a token the endpoint answers 401 with a pointer to the OAuth metadata.
 Requests are now created four at a time. On a fresh service project made from the IT service management template, Load demo data finished in 65 to 75 seconds (it took about 6 minutes before). Scan after it: 80 resolved requests read, 15 rejected, 5 duplicates folded, 50 golden pairs across 6 articles, the same numbers as before. All 80 requests ended in the resolved status.
 
 The same run found a bug the old code shared: that template offers "Cancel request" next to "Resolve this issue", and the loader picked the first done transition, so every request ended Canceled and the reopened examples could not be reopened. The loader now prefers a resolving transition and never picks cancel or decline while another one leads to done.
+
+## A brand new site, version 2.26.0 (07.12.2026)
+
+A free Cloud Developer Bundle site, made the same day, with no resolutions and no Confluence space except the personal one. Installed from the judge link in JUDGES.md: the dialog showed Confluence unticked, we ticked it, both products installed on the first try.
+
+- Golden Set opened with an empty space list and the line "No Confluence spaces you can read were found. Create a space in Confluence (or ask for access to one), then reload this page." After we created a space it was in the list.
+- Load demo data stopped with "This Jira site has no resolutions, so a request cannot be resolved. Add one (for example "Done") in Jira settings > Work items > Resolutions, then press Load demo data again." We added Done, pressed Load again, and it finished in about 70 seconds.
+- Scan: 80 read, 15 rejected, 5 duplicates folded, 50 golden pairs across 6 articles, in about 35 seconds, with the button saying what it was doing.
+- Make the demo edit: 12 answers depend on Returns policy, 8 likely outdated, 2 marked Needs a person (here GT-3 smartwatch and GT-4 keyboard). Apply 6 suggested answers: "edit accepted, 6 answers updated".
+- Not checked on this site: Rovo. The site showed no Rovo entry, so the agent was checked on our other test site instead (docs/e2e/18-agent-draft-fixes.jpg).
