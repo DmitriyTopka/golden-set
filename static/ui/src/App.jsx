@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { invoke, view } from '@forge/bridge';
 
 const EMPTY_PAIRS = { selected: [], reserve: [], excluded: [], rejected: [], duplicates: [], summary: null };
@@ -473,18 +473,35 @@ function QueueApp() {
         : `Demo data removed: ${r.deleted} requests deleted, Returns policy back to 30 days, golden set cleared. The 6 help articles stay in Confluence; delete them there if you don't need them.`);
     }
   };
+  // The scan has three visible stages: finding closed requests, reading them, choosing pairs. The last stage
+  // gets its own step so the button can say what is happening instead of sitting on "80/80".
+  const scanPhase = useRef(null);
   const scan = useStepper(
-    () => invoke('scanStart'),
+    async () => { scanPhase.current = null; const st = await invoke('scanStart'); scanPhase.current = st?.phase; return st; },
     async () => {
-      const st = await invoke('scanBatch');
-      if (st?.phase === 'selecting') {
+      if (scanPhase.current === 'selecting') {
         await invoke('scanFinish');
-        return { ...st, phase: 'done' };
+        scanPhase.current = 'done';
+        return { phase: 'done' };
       }
-      return st;
+      const st = await invoke('scanBatch');
+      scanPhase.current = st?.phase;
+      return { phase: st?.phase, total: st?.total, done: st?.done, error: st?.error };
     },
     (s) => s.phase === 'done'
   );
+  const [scanBusy, setScanBusy] = useState(false);
+  const runScan = async () => {
+    setScanBusy(true);
+    try { await scan.run(); await refresh(); } finally { setScanBusy(false); }
+  };
+  const scanLabel = () => {
+    const st = scan.state;
+    if (!scan.running) return 'Showing results…';
+    if (!st || st.phase === 'done') return 'Finding closed requests…';
+    if (st.phase === 'selecting') return 'Choosing golden pairs…';
+    return `Reading closed requests… ${st.done ?? 0}/${st.total ?? '?'}`;
+  };
 
   const [articleFilter, setArticleFilter] = useState('');
   const exportAll = async () => {
@@ -551,11 +568,11 @@ function QueueApp() {
             really solved the problem, strips personal data and ties every answer to the article it relies on.
           </p>
           <div className="row">
-            <button onClick={async () => { await scan.run(); await refresh(); }} disabled={scan.running}>
-              {scan.running ? `Reading requests… ${scan.state?.done ?? 0}/${scan.state?.total ?? '?'}` : 'Scan resolved requests'}
+            <button onClick={runScan} disabled={scanBusy}>
+              {scanBusy ? scanLabel() : 'Scan resolved requests'}
             </button>
             {!(s?.requests > 0 && overview.seed?.phase !== 'requests') && (
-            <button className="subtle" onClick={async () => { await seed.run(); await refresh(); }} disabled={seed.running || overview.seed?.phase === 'done'}>
+            <button className="subtle" onClick={async () => { await seed.run(); await refresh(); }} disabled={seed.running || scanBusy || overview.seed?.phase === 'done'}>
               {seed.running
                 ? `Loading demo data… ${seed.state?.phase === 'requests' ? `${seed.state.created.length}/${seed.state.total}` : seed.state?.phase || ''}`
                 : overview.seed?.phase === 'done'
@@ -564,7 +581,7 @@ function QueueApp() {
             </button>
             )}
             {overview.seed?.phase === 'done' && (
-              <button className="subtle" onClick={removeDemo} disabled={removal.running || seed.running || scan.running}>
+              <button className="subtle" onClick={removeDemo} disabled={removal.running || seed.running || scanBusy}>
                 {removal.running
                   ? `Removing demo data… ${removal.state?.done ?? 0}/${removal.state?.total ?? '?'}`
                   : confirmRemove ? `Click again to delete the ${overview.seed?.total ?? 80} demo requests` : 'Remove demo data'}
@@ -577,7 +594,8 @@ function QueueApp() {
               Use a test project and space: requests are raised for demo customers on example.com when you are a Jira admin, otherwise for this project's own customers, and JSM notifies them.
             </p>
           )}
-          {!s && overview.seed?.phase === 'done' && <p className="hint">Demo data is ready. Next: <b>Scan resolved requests</b>.</p>}
+          {scanBusy && <p className="hint">Scanning takes about 30 seconds for 80 requests. Keep this page open; the numbers appear below when it is done.</p>}
+          {!s && !scanBusy && overview.seed?.phase === 'done' && <p className="hint">Demo data is ready. Next: <b>Scan resolved requests</b>.</p>}
           {(scan.error || seed.error || removal.error) && <p className="error">{scan.error || seed.error || removal.error}</p>}
           {s && s.requests > 0 && s.selected === 0 && (
             <p className="error small">
