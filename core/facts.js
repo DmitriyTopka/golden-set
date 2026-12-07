@@ -28,7 +28,9 @@ const DASH = '(?:-|\\u2013|\\u2014|to)';
 const RANGE = new RegExp(`(?<![\\w-])(\\d+)\\s?${DASH}\\s?(\\d+)[\\s-]+${UNIT}`, 'gi');
 const DURATION = new RegExp(`(?<![\\w-])${NUM}[\\s-]+${UNIT}`, 'gi');
 
-const AMOUNT = '(\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)';
+// A dot decimal keeps every digit, so per-minute prices like $0.0875 survive; a decimal comma stays at
+// one or two digits, so "1,000" is never read as one point zero.
+const AMOUNT = '(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+|,\\d{1,2})?)';
 const MONEY_PREFIX = new RegExp(`([$€£])\\s?${AMOUNT}`, 'g');
 const MONEY_CODE_FIRST = new RegExp(`\\b(usd|eur|gbp)\\s?${AMOUNT}`, 'gi');
 const MONEY_SUFFIX = new RegExp(`\\b${AMOUNT}\\s?(usd|eur|gbp|dollars?|euros?|pounds?)\\b`, 'gi');
@@ -71,7 +73,9 @@ const blank = (s) => ' '.repeat(s.length);
  * @returns {{kind:'duration'|'money'|'percent', key:string, raw:string}[]}
  */
 export function extractFacts(text) {
-  let t = String(text || '');
+  // Non-breaking and other typographic hyphens and spaces read like plain ones ("14\u2011day", "30\u00a0days").
+  // One character for one, so match positions stay the same.
+  let t = String(text || '').replace(/[\u2010\u2011\u2012]/g, '-').replace(/[\u00a0\u202f\u2007]/g, ' ');
   const found = new Map();
   const add = (kind, key, raw) => {
     if (!found.has(key)) found.set(key, { kind, key, raw: raw.trim() });

@@ -56,3 +56,31 @@ describe('extractTerms', () => {
     expect([...terms].some((t) => /\d/.test(t))).toBe(false);
   });
 });
+
+// Found by the edit-frequency check on public billing help pages (harness/pain_measure).
+describe('facts written with typographic characters or fractions of a cent', () => {
+  const keys = (t) => [...factKeys(t)].sort();
+
+  test('a non-breaking hyphen or a non-breaking space reads like a plain one', () => {
+    expect(keys('a 14‑day window')).toEqual(['duration:14 day']);
+    expect(keys('a 14‐day window')).toEqual(['duration:14 day']);
+    expect(keys('within 30 days')).toEqual(['duration:30 day']);
+    expect(keys('within 30 days')).toEqual(['duration:30 day']);
+  });
+
+  test('prices below a cent keep every digit', () => {
+    expect(keys('$0.0875 per minute')).toEqual(['money:0.0875 usd']);
+    expect(keys('$0.0144 USD per minute')).toEqual(['money:0.0144 usd']);
+    expect(keys('0.002 USD per minute')).toEqual(['money:0.002 usd']);
+  });
+
+  test('a price change below a cent is still a change', () => {
+    expect(keys('$0.0875')).not.toEqual(keys('$0.0825'));
+  });
+
+  test('thousands and decimal commas still read as before', () => {
+    expect(keys('$1,000')).toEqual(['money:1000 usd']);
+    expect(keys('$1,250.00')).toEqual(['money:1250 usd']);
+    expect(keys('12,50 EUR')).toEqual(['money:12.5 eur']);
+  });
+});
