@@ -1,5 +1,7 @@
 # Golden Set
 
+[![test](https://github.com/DmitriyTopka/golden-set/actions/workflows/test.yml/badge.svg)](https://github.com/DmitriyTopka/golden-set/actions/workflows/test.yml)
+
 See which support answers break when you edit a help article.
 
 Golden Set is a Forge app for Jira Service Management, Confluence and Rovo. It reads resolved service requests, keeps the ones that were really solved (not reopened, no complaint after the answer, no low satisfaction rating), strips personal data and builds a golden set of up to 50 question and answer pairs. Each pair is tied to the Confluence article it relies on. When someone edits that article, Golden Set lists the answers that are now likely wrong, suggests corrected ones, and gives you a CSV to re-test your agent in Rovo Agent Evaluations.
@@ -42,6 +44,20 @@ Our end-to-end run with Rovo Evaluations, 92% before the edit, 33% after it, 75%
 | `static/ui/` | The queue page (Custom UI, React). |
 | `seed/` | Northwind Gear, a fictional shop: 6 help articles and 80 resolved requests, all synthetic. |
 | `test/` | 131 unit tests, including a set of messy real-world-like requests. |
+
+```mermaid
+flowchart LR
+  JSM["Jira Service Management<br/>resolved requests"] -->|read as the user| SCAN["Scan<br/>src/jsm.js"]
+  SCAN --> CORE["core/<br/>redact, select, link,<br/>dedupe: up to 50 pairs"]
+  CONF["Confluence<br/>help articles"] -->|page updated event,<br/>every 5 min as backup| CHECK["Article check<br/>src/impact.js"]
+  CORE --> STORE[("Forge storage<br/>golden set")]
+  STORE --> CHECK
+  CHECK -->|diff of facts| IMPACT["likely outdated answers,<br/>suggested fixes,<br/>Needs a person"]
+  IMPACT --> UI["Queue page<br/>static/ui"]
+  IMPACT --> BYLINE["Line under the article<br/>'8 of 12 may be outdated'"]
+  IMPACT --> ROVO["Rovo agent and MCP server<br/>3 read-only tools"]
+  UI --> CSV["Re-test CSV for<br/>Rovo Agent Evaluations"]
+```
 
 One installation covers Jira and Confluence (app compatibility: Jira required, Confluence optional), so storage, permissions and the Rovo agent are shared.
 
