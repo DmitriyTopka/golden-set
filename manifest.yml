@@ -157,6 +157,14 @@ app:
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/c4b582c2-566a-4180-9837-2917cd0f3d87
+  rovo:
+    tag: goldset
+    description: "Golden support answers tied to help articles: what an edit broke, draft fixes, re-test CSV"
+    keywords:
+      - golden-set
+      - kb-drift
+      - eval
+      - jsm
   compatibility:
     jira:
       required: true
