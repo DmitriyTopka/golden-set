@@ -22,7 +22,18 @@
       "state": "article edited to 14 days, expected answers not updated",
       "screenshots": [
         "docs/e2e/07-evals-92-33-83.jpg",
-        "docs/e2e/16-evals-001-005.jpg"
+        "docs/e2e/16-evals-001-005.jpg",
+        "docs/e2e/17-evals-002-same-8.jpg"
+      ],
+      "failed": [
+        "Can I still return my smartwatch? It arrived about three weeks ago and I do not like the strap.",
+        "Too late to return a keyboard? The keyboard was delivered 25 days ago, unopened.",
+        "Changed my mind about the tablet case. Can I send the case back? I never used it.",
+        "Returning an unopened monitor. Monitor still sealed, delivered last month.",
+        "What is your return policy for drones? Thinking about buying the Falcon drone for my son.",
+        "Do you accept returns on sale items? I bought the earphones case in the autumn sale.",
+        "When does my return window end for the camera? Bought the camera during the October promo.",
+        "Return period for a gift. My aunt sent me a speaker as a present. How long can I return it?"
       ]
     },
     {

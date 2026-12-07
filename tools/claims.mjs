@@ -87,6 +87,8 @@ const evals = JSON.parse(read('docs/e2e/evals.json')).runs.map((r) => {
   return { ...r, pct, passed };
 });
 const run = (id) => evals.find((r) => r.run === id);
+// Run #002 (article at 14 days, expected answers still at 30) failed exactly the answers Golden Set flagged.
+check(run('#002').failed?.length === outdatedQuestions.size && run('#002').failed.every((q) => outdatedQuestions.has(q)), '#002: failed questions are not the flagged answers');
 
 // 6. Unit tests: test( and it( calls counted in the files; npm test runs them.
 const testFiles = readdirSync(join(root, 'test')).filter((n) => n.endsWith('.test.js'));
@@ -122,7 +124,7 @@ const lines = [
   `| Flagged as likely outdated | ${impact.counts.outdated} | "${impact.counts.outdated} likely outdated", rows marked \`likely_outdated\` |`,
   `| Left as they are (no outdated fact in them) | ${impact.counts.affected - impact.counts.outdated} | rows marked \`recheck\` |`,
   `| Suggested new answers (Apply ${suggested.length}) | ${suggested.length} | \`suggestAnswer\` in ${link('core/diff.js')} |`,
-  `| Sent to a person: the verdict depends on how long ago the item arrived | ${toPerson.length} | ${toPerson.map((f) => `${f.id} ("${f.pair.summary}")`).join(', ')} |`,
+  `| Sent to a person: the verdict depends on how long ago the item arrived | ${toPerson.length} | ${toPerson.map((f) => `${f.id} ("${f.pair.summary}")`).join(', ')}. Seed ids; on a Jira site the requests get the project's own keys (NS-2 and NS-3 in the video) |`,
   '',
   '## 3. Against a simple rule',
   '',
@@ -133,7 +135,7 @@ const lines = [
   `| Flag everything tied to the page | ${ruleAlarms} | ${ruleFalse} | ${impact.counts.outdated} of ${impact.counts.outdated} |`,
   `| Golden Set | ${impact.counts.outdated} | 0 | ${impact.counts.outdated} of ${impact.counts.outdated} |`,
   '',
-  `"Caught" here means the answer still says the old number. Whether those ${impact.counts.outdated} really fail is what run #002 below measured.`,
+  `"Caught" here means the answer still says the old number. Whether those ${impact.counts.outdated} really fail is what run #002 below measured: they did, all ${impact.counts.outdated} and no others.`,
   '',
   '## 4. The CSV files given to Rovo Evaluations',
   '',
@@ -164,7 +166,7 @@ const lines = [
   '',
   `The published headline uses #001, #002 and #005: ${['#001', '#002', '#005'].map((id) => `${run(id).passed} of ${run(id).conversations} (${run(id).pct}%)`).join(', ')}.`,
   `#005 failed ${run('#005').failed.length} questions, visible on the screenshots: ${run('#005').failed.map((q) => `"${q.split('?')[0]}?"`).join(', ')}.`,
-  `#002 passed ${run('#002').passed} of ${run('#002').conversations}, which is ${run('#002').conversations} minus the ${impact.counts.outdated} flagged answers; which questions failed in #002 is in the "Not checked here" list.`,
+  `#002 failed ${run('#002').failed.length} questions, and they are exactly the ${impact.counts.outdated} answers flagged in section 2 (the script checks this): ${run('#002').failed.map((q) => `"${q.split(/[?.]/)[0]}"`).join(', ')}. All 12 rows of the run are on ${link('docs/e2e/17-evals-002-same-8.jpg')}.`,
   `#003 (${run('#003').pct}%) is older than the fix that sends answers to a person, so it is not used in the headline. Why each run failed where it did: ${link('docs/E2E.md')}.`,
   '',
   '## 6. Tests',
@@ -177,7 +179,6 @@ const lines = [
   '',
   '- That the app gives the same numbers on another site. Other entrants installed it and posted their results;',
   '  those are their claims, linked from the Devpost page, not files in this repo.',
-  '- That run #002 failed exactly the flagged answers. We checked that live on 04.11. [08-eval-002-eight-failures.jpg](docs/devpost-gallery/08-eval-002-eight-failures.jpg) shows 6 of the 12 rows: the 5 failures in view are flagged answers and the one pass is not; the other 6 rows are not on the screenshot.',
   '- Rovo credits used by the runs. Studio does not show them.',
   '',
 ];

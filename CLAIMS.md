@@ -26,7 +26,7 @@ All data is synthetic: Northwind Gear is a made-up shop. 12 questions is one wor
 | Flagged as likely outdated | 8 | "8 likely outdated", rows marked `likely_outdated` |
 | Left as they are (no outdated fact in them) | 4 | rows marked `recheck` |
 | Suggested new answers (Apply 6) | 6 | `suggestAnswer` in [diff.js](core/diff.js) |
-| Sent to a person: the verdict depends on how long ago the item arrived | 2 | NW-101 ("Can I still return my smartwatch?"), NW-102 ("Too late to return a keyboard?") |
+| Sent to a person: the verdict depends on how long ago the item arrived | 2 | NW-101 ("Can I still return my smartwatch?"), NW-102 ("Too late to return a keyboard?"). Seed ids; on a Jira site the requests get the project's own keys (NS-2 and NS-3 in the video) |
 
 ## 3. Against a simple rule
 
@@ -37,7 +37,7 @@ The obvious rule is to flag every answer tied to the edited page.
 | Flag everything tied to the page | 12 | 4 | 8 of 8 |
 | Golden Set | 8 | 0 | 8 of 8 |
 
-"Caught" here means the answer still says the old number. Whether those 8 really fail is what run #002 below measured.
+"Caught" here means the answer still says the old number. Whether those 8 really fail is what run #002 below measured: they did, all 8 and no others.
 
 ## 4. The CSV files given to Rovo Evaluations
 
@@ -65,14 +65,14 @@ are read off the screenshots and written down in [evals.json](docs/e2e/evals.jso
 | Run | Date | Situation | Shown | Passed | Proof |
 |---|---|---|---|---|---|
 | #001 | 2026-11-04 | article says 30 days | 92 % | 11 of 12 | [07-evals-92-33-83.jpg](docs/e2e/07-evals-92-33-83.jpg), [16-evals-001-005.jpg](docs/e2e/16-evals-001-005.jpg) |
-| #002 | 2026-11-04 | article edited to 14 days, expected answers not updated | 33 % | 4 of 12 | [07-evals-92-33-83.jpg](docs/e2e/07-evals-92-33-83.jpg), [16-evals-001-005.jpg](docs/e2e/16-evals-001-005.jpg) |
+| #002 | 2026-11-04 | article edited to 14 days, expected answers not updated | 33 % | 4 of 12 | [07-evals-92-33-83.jpg](docs/e2e/07-evals-92-33-83.jpg), [16-evals-001-005.jpg](docs/e2e/16-evals-001-005.jpg), [17-evals-002-same-8.jpg](docs/e2e/17-evals-002-same-8.jpg) |
 | #003 | 2026-11-04 | every suggestion applied, before the fix that sends some answers to a person | 83 % | 10 of 12 | [07-evals-92-33-83.jpg](docs/e2e/07-evals-92-33-83.jpg), [08-eval-003-top.jpg](docs/e2e/08-eval-003-top.jpg), [09-eval-003-smartwatch.jpg](docs/e2e/09-eval-003-smartwatch.jpg) |
 | #004 | 2026-11-28 | suggestions applied, answers with a verdict left to a person | 75 % | 9 of 12 | [16-evals-001-005.jpg](docs/e2e/16-evals-001-005.jpg) |
 | #005 | 2026-11-28 | same file as #004, run again | 75 % | 9 of 12 | [14-evals-005-top.jpg](docs/e2e/14-evals-005-top.jpg), [15-evals-005-bottom.jpg](docs/e2e/15-evals-005-bottom.jpg), [16-evals-001-005.jpg](docs/e2e/16-evals-001-005.jpg) |
 
 The published headline uses #001, #002 and #005: 11 of 12 (92%), 4 of 12 (33%), 9 of 12 (75%).
 #005 failed 3 questions, visible on the screenshots: "Can I still return my smartwatch?", "Too late to return a keyboard?", "Do you accept returns on sale items?".
-#002 passed 4 of 12, which is 12 minus the 8 flagged answers; which questions failed in #002 is in the "Not checked here" list.
+#002 failed 8 questions, and they are exactly the 8 answers flagged in section 2 (the script checks this): "Can I still return my smartwatch", "Too late to return a keyboard", "Changed my mind about the tablet case", "Returning an unopened monitor", "What is your return policy for drones", "Do you accept returns on sale items", "When does my return window end for the camera", "Return period for a gift". All 12 rows of the run are on [17-evals-002-same-8.jpg](docs/e2e/17-evals-002-same-8.jpg).
 #003 (83%) is older than the fix that sends answers to a person, so it is not used in the headline. Why each run failed where it did: [E2E.md](docs/E2E.md).
 
 ## 6. Tests
@@ -85,5 +85,4 @@ The published headline uses #001, #002 and #005: 11 of 12 (92%), 4 of 12 (33%), 
 
 - That the app gives the same numbers on another site. Other entrants installed it and posted their results;
   those are their claims, linked from the Devpost page, not files in this repo.
-- That run #002 failed exactly the flagged answers. We checked that live on 04.11. [08-eval-002-eight-failures.jpg](docs/devpost-gallery/08-eval-002-eight-failures.jpg) shows 6 of the 12 rows: the 5 failures in view are flagged answers and the one pass is not; the other 6 rows are not on the screenshot.
 - Rovo credits used by the runs. Studio does not show them.

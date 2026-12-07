@@ -5,3 +5,4 @@ coverage/
 out/
 static/ui/dist/
 video/
+voice_tmp/
