@@ -21,7 +21,7 @@ See which support answers break when you edit a help article. It flagged 8 answe
 
 **Who it is for.** Support leads and knowledge base owners on Jira Service Management and Confluence, with or without a Rovo agent answering customers. Teams of 5 to 50 agents whose help center is mostly policy articles (returns, refunds, warranties, delivery), where one edited number changes dozens of answers at once.
 
-**The proof.** Before any test ran, Golden Set flagged 8 of the 12 answers that rely on Returns policy. Rovo Agent Evaluations on the same 12 questions then failed the same 8 answers and no others: 92% before the edit, 33% after it, 75% after the suggested fixes. Flagging everything tied to the page would have raised 12 alarms, 4 of them false. Check the 12 and the 8 without installing anything with `node tools/demo.mjs`; every number has its file in CLAIMS.md (links below).
+**The proof.** Before any test ran, Golden Set flagged 8 of the 12 answers that rely on Returns policy. You can check the 12 and the 8 in a minute without installing anything: `node tools/demo.mjs`. Rovo Agent Evaluations on the same 12 questions then failed the same 8 answers and no others: 92% before the edit, 33% after it, 75% after the suggested fixes. Flagging everything tied to the page would have raised 12 alarms, 4 of them false. Every number has its file in CLAIMS.md (links below).
 
 **What breaks.** A small, sensible edit quietly turns yesterday's correct answers wrong, and nobody knows which ones. In Moffatt v. Air Canada (2024) a chatbot promised a refund the airline's own policy page ruled out, and the tribunal made the airline pay.
 
