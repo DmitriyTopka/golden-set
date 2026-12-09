@@ -29,7 +29,7 @@ See which support answers break when you edit a help article. It flagged 8 answe
 
 **What this is not.** The demo data is synthetic: Northwind Gear is a fictional shop with 80 requests we generated. Twelve questions is one worked example, not a benchmark.
 
-**Checked by someone else.** Three other entrants installed Golden Set on their own sites and got the same numbers. One caught a miscount (18 rejected instead of 15) and another a second answer that should go to a person; we fixed both and they confirmed the fixes. A fourth tried a brand new site and hit two install bugs, an empty space list and a site with no resolutions. Both are fixed in 2.24.0, and we then ran the whole guide on a brand new site of our own.
+**Checked by someone else.** Four other entrants installed Golden Set on their own sites and got the same numbers. One caught a miscount (18 rejected instead of 15) and another a second answer that should go to a person; we fixed both and they confirmed the fixes. The fourth started on a brand new site and hit two install bugs, an empty space list and a site with no resolutions. We fixed both in 2.24.0, ran the whole guide on a brand new site of our own, and he rescanned on the current version: 80 read, 15 rejected, 50 pairs, then 12 and 8.
 
 **What you will see in three minutes.** Load the demo data, scan, press **Make the demo edit**, and the 8 answers at risk appear with a suggested fix for each.
 
