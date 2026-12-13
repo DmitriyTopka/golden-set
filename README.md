@@ -10,6 +10,8 @@ No LLM runs on our side. Selection, linking and the edit check are deterministic
 
 Demo video (4:33): https://youtu.be/zeoJLwKTp4s
 
+Try the core in your browser, no install: https://dmitriytopka.github.io/golden-set/try/ (two article edits, the same text `node tools/demo.mjs` prints).
+
 Built for Atlassian Codegeist 2026.
 
 **The proof.** Before any test ran, Golden Set flagged 8 of the 12 answers that rely on the Returns policy article. You can check the 12 and the 8 in a minute without installing anything: run `node tools/demo.mjs`. Rovo Agent Evaluations on the same 12 questions then failed the same 8 answers and no others: 11 of 12 passed before the edit (92%), 4 of 12 after it (33%), 9 of 12 after the suggested fixes (75%). A simple rule that flags every answer tied to the edited page would have raised 12 alarms, 4 of them false. The three that still fail are the two answers Golden Set handed to a person and one question the article never covered. Each number with the file behind it: [CLAIMS.md](CLAIMS.md). Demo data is synthetic (Northwind Gear, a fictional shop).
@@ -43,7 +45,7 @@ Our end-to-end run with Rovo Evaluations, 92% before the edit, 33% after it, 75%
 | `src/` | Forge side: resolvers, permission checks as the asking user, storage, the article check on every Confluence page update (with a five-minute safety net), Rovo actions, demo data loader. |
 | `static/ui/` | The queue page (Custom UI, React). |
 | `seed/` | Northwind Gear, a fictional shop: 6 help articles and 80 resolved requests, all synthetic. |
-| `test/` | 139 unit tests, including a set of messy real-world-like requests. |
+| `test/` | 143 unit tests, including a set of messy real-world-like requests. |
 
 ```mermaid
 flowchart LR

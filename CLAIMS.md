@@ -79,7 +79,7 @@ The published headline uses #001, #002 and #005: 11 of 12 (92%), 4 of 12 (33%), 
 
 | Claim | Number | Check |
 |---|---|---|
-| Unit tests | 139 | `test(` calls in the 14 files in [test/](test/); `npm ci && npm test` runs them and prints the same total |
+| Unit tests | 143 | `test(` calls in the 15 files in [test/](test/); `npm ci && npm test` runs them and prints the same total |
 
 ## Not checked here
 
