@@ -14,7 +14,7 @@ Built for Atlassian Codegeist 2026.
 
 **The proof.** Before any test ran, Golden Set flagged 8 of the 12 answers that rely on the Returns policy article. You can check the 12 and the 8 in a minute without installing anything: run `node tools/demo.mjs`. Rovo Agent Evaluations on the same 12 questions then failed the same 8 answers and no others: 11 of 12 passed before the edit (92%), 4 of 12 after it (33%), 9 of 12 after the suggested fixes (75%). A simple rule that flags every answer tied to the edited page would have raised 12 alarms, 4 of them false. The three that still fail are the two answers Golden Set handed to a person and one question the article never covered. Each number with the file behind it: [CLAIMS.md](CLAIMS.md). Demo data is synthetic (Northwind Gear, a fictional shop).
 
-**Checked by someone else.** Another Codegeist entrant installed Golden Set on their own site, caught a miscount (18 rejected instead of 15) that we fixed, rescanned and got the numbers from our guide: 80 read, 15 rejected, 5 duplicates, 50 pairs, then 12 and 8 on the demo edit ([their post on the Atlassian developer forum](https://community.developer.atlassian.com/t/103885/10)).
+**Checked by someone else.** Four other entrants installed Golden Set on their own sites and got the same numbers. One caught a miscount (18 rejected instead of 15, [their post](https://community.developer.atlassian.com/t/103885/10)) and another a second answer that should go to a person; we fixed both and they confirmed the fixes. The fourth started on a brand new site and hit two install bugs, an empty space list and a site with no resolutions. We fixed both in 2.24.0, ran the whole guide on a brand new site of our own, and he rescanned on the current version: 80 read, 15 rejected, 50 pairs, then 12 and 8 ([his confirmation](https://github.com/DmitriyTopka/golden-set/issues/2#issuecomment-7517956906)).
 
 ![Returns policy changed from 30 to 14 days: 12 golden answers depend on it, 8 are likely outdated](docs/devpost-gallery/01-article-edit-detected.jpg)
 
@@ -43,7 +43,7 @@ Our end-to-end run with Rovo Evaluations, 92% before the edit, 33% after it, 75%
 | `src/` | Forge side: resolvers, permission checks as the asking user, storage, the article check on every Confluence page update (with a five-minute safety net), Rovo actions, demo data loader. |
 | `static/ui/` | The queue page (Custom UI, React). |
 | `seed/` | Northwind Gear, a fictional shop: 6 help articles and 80 resolved requests, all synthetic. |
-| `test/` | 138 unit tests, including a set of messy real-world-like requests. |
+| `test/` | 139 unit tests, including a set of messy real-world-like requests. |
 
 ```mermaid
 flowchart LR

@@ -1,148 +1,287 @@
 1
-00:00:00,300 --> 00:00:02,132
-One small edit to a help article.
+00:00:01,200 --> 00:00:04,500
+This is our returns policy in Confluence.
 
 2
-00:00:02,182 --> 00:00:03,785
-Thirty days becomes fourteen.
+00:00:05,600 --> 00:00:07,800
+Thirty days to return an item.
 
 3
-00:00:03,835 --> 00:00:06,180
-Your support agent answers from this page.
+00:00:07,900 --> 00:00:10,600
+I change it to fourteen, and publish.
 
 4
-00:00:10,300 --> 00:00:15,030
-Golden Set shows, right on the page, which tested support answers this edit just made wrong.
+00:00:12,200 --> 00:00:16,700
+Right under the title, Golden Set tells
+me: eight of the twelve tested support
 
 5
-00:00:16,800 --> 00:00:17,365
-Golden Set.
+00:00:16,800 --> 00:00:20,200
+answers that rely on this
+page may now be wrong.
 
 6
-00:00:17,415 --> 00:00:20,773
-See which support answers break when you edit a help article.
+00:00:20,400 --> 00:00:22,800
+No customer has seen them yet.
 
 7
-00:00:21,800 --> 00:00:26,901
-Golden Set keeps verified questions and answers from your resolved requests.
+00:00:24,000 --> 00:00:25,200
+Golden Set.
 
 8
-00:00:26,951 --> 00:00:29,340
-Twelve of them rely on this article.
+00:00:25,800 --> 00:00:31,500
+See which support answers break
+when you edit a help article.
 
 9
-00:00:29,390 --> 00:00:31,441
-Eight now state the old window.
+00:00:33,100 --> 00:00:34,250
+Why does it matter?
 
 10
-00:00:31,491 --> 00:00:35,101
-For each one Golden Set suggests the corrected answer.
+00:00:34,300 --> 00:00:35,600
+In a twenty twenty-four
 
 11
-00:00:35,151 --> 00:00:40,658
-This one it refuses to guess: the customer said the watch arrived three weeks ago.
+00:00:36,500 --> 00:00:45,300
+case, Air Canada's chatbot promised a refund
+that the airline's own policy page ruled out.
 
 12
-00:00:40,708 --> 00:00:43,573
-With thirty days that customer was in time.
+00:00:45,500 --> 00:00:48,100
+A tribunal made the airline pay.
 
 13
-00:00:43,623 --> 00:00:45,470
-With fourteen, they are not.
+00:00:48,200 --> 00:00:52,900
+The page changed, the answers
+did not, and nobody noticed.
 
 14
-00:00:45,520 --> 00:00:50,824
-Swapping thirty for fourteen would read fine and be wrong, so a person decides.
+00:00:54,800 --> 00:00:59,500
+Golden Set is a Forge app
+for Jira Service Management.
 
 15
-00:00:52,300 --> 00:00:55,080
-Rewrite it, apply the rest, accept the edit.
+00:01:00,100 --> 00:01:05,700
+It keeps verified questions and answers
+from your own resolved requests.
 
 16
-00:00:55,130 --> 00:00:58,232
-Now the saved answers agree with the new article.
+00:01:06,600 --> 00:01:09,100
+Twelve of them rely on this article.
 
 17
-00:01:04,300 --> 00:01:06,243
-But was the prediction right?
+00:01:09,600 --> 00:01:11,800
+Eight still say thirty days.
 
 18
-00:01:06,293 --> 00:01:10,298
-We ran Rovo Agent Evaluations on the same twelve questions.
+00:01:12,300 --> 00:01:16,300
+For each one, Golden Set
+suggests the corrected answer.
 
 19
-00:01:10,348 --> 00:01:12,223
-Before the edit: 92 percent.
+00:01:16,800 --> 00:01:19,000
+Two of them it refuses to guess.
 
 20
-00:01:12,273 --> 00:01:13,529
-After the edit: 33.
+00:01:19,400 --> 00:01:22,900
+This customer says the watch
+arrived three weeks ago.
 
 21
-00:01:13,579 --> 00:01:20,058
-The eight failures are exactly the eight answers Golden Set flagged, before any evaluation ran.
+00:01:23,200 --> 00:01:25,800
+With thirty days, they were in time.
 
 22
-00:01:20,108 --> 00:01:22,464
-After applying the suggestions: 83.
+00:01:25,900 --> 00:01:28,000
+With fourteen, they are not.
 
 23
-00:01:22,514 --> 00:01:28,100
-The two misses are the three weeks case, and a question the article never covered.
+00:01:28,600 --> 00:01:33,700
+Another one's keyboard came
+twenty-five days ago, same thing.
 
 24
-00:01:29,300 --> 00:01:34,300
-The Golden Set agent answers in Rovo chat, and hands you the re-test file for Evaluations.
+00:01:34,100 --> 00:01:39,100
+Swapping the number would
+read fine and be wrong.
 
 25
-00:01:34,350 --> 00:01:37,217
-It never shows anything you could not open yourself.
+00:01:39,600 --> 00:01:41,100
+So a person decides.
 
 26
-00:01:41,300 --> 00:01:43,916
-Where do the golden answers come from?
+00:01:42,700 --> 00:01:46,800
+I apply the six suggestions
+and accept the edit.
 
 27
-00:01:43,966 --> 00:01:46,160
-From your own resolved requests.
+00:01:47,200 --> 00:01:49,700
+The two hard ones wait for a person.
 
 28
-00:01:46,210 --> 00:01:49,176
-Golden Set keeps the ones that were solved:
+00:01:51,100 --> 00:01:52,900
+But was the prediction right?
 
 29
-00:01:49,226 --> 00:01:52,123
-not reopened, no complaint, no low rating.
+00:01:53,300 --> 00:01:55,800
+I ran Rovo Agent Evaluations
 
 30
-00:01:52,173 --> 00:01:56,401
-It strips personal data and ties every answer to its article.
+00:01:56,700 --> 00:01:58,400
+on the same twelve questions.
 
 31
-00:01:56,451 --> 00:01:57,734
-Eighty requests in:
+00:01:59,400 --> 00:02:01,900
+Before the edit: ninety-two percent.
 
 32
-00:01:57,784 --> 00:02:02,644
-fifteen rejected, five duplicates, ten in reserve, fifty golden pairs.
+00:02:01,992 --> 00:02:03,592
+After the edit: thirty-three.
 
 33
-00:02:03,800 --> 00:02:09,422
-It compares the facts in each answer, numbers, money and durations, with the old and the new article.
+00:02:04,392 --> 00:02:10,892
+Eight answers failed, the same number Golden
+Set flagged before any evaluation ran.
 
 34
-00:02:09,472 --> 00:02:14,869
-No language model of our own runs here, so it costs nothing and gives the same result every time.
+00:02:11,392 --> 00:02:17,042
+A simple rule that flags every answer
+tied to this page would have raised
 
 35
-00:02:14,919 --> 00:02:18,744
-It works without Rovo, and every view runs with your own permissions.
+00:02:17,092 --> 00:02:20,492
+twelve alarms, four of them false.
 
 36
-00:02:19,800 --> 00:02:21,776
-Evaluations give you a test runner.
+00:02:21,192 --> 00:02:23,992
+After the suggested fixes: seventy-five.
 
 37
-00:02:21,826 --> 00:02:26,463
-Golden Set gives you the test set, and tells you which tests each edit can break.
+00:02:24,992 --> 00:02:29,492
+The three misses are the two
+answers waiting for a person,
 
+38
+00:02:29,692 --> 00:02:32,592
+and a question that the
+article never covered.
+
+39
+00:02:34,292 --> 00:02:38,592
+So you know what an edit breaks
+before your customers do.
+
+40
+00:02:38,792 --> 00:02:41,992
+And you know which tests to run again.
+
+41
+00:02:43,292 --> 00:02:45,492
+You can also just ask.
+
+42
+00:02:45,692 --> 00:02:50,042
+The Golden Set agent in Rovo
+chat names the article,
+
+43
+00:02:50,092 --> 00:02:56,792
+the change, and the answers at risk, and
+hands you the re-test file for Evaluations.
+
+44
+00:02:57,392 --> 00:03:02,192
+An admin can also open the
+same three tools over MCP,
+
+45
+00:03:03,092 --> 00:03:05,692
+so an agent outside Atlassian
+
+46
+00:03:06,292 --> 00:03:07,892
+can call them.
+
+47
+00:03:09,292 --> 00:03:12,392
+Every call runs with your own permissions.
+
+48
+00:03:12,992 --> 00:03:14,292
+Nothing's written.
+
+49
+00:03:15,592 --> 00:03:18,192
+Where do the golden answers come from?
+
+50
+00:03:18,292 --> 00:03:20,792
+From requests your team already solved.
+
+51
+00:03:21,192 --> 00:03:26,142
+Golden Set keeps only the
+clean ones: not reopened,
+
+52
+00:03:26,192 --> 00:03:28,492
+no complaint, no low rating.
+
+53
+00:03:28,992 --> 00:03:34,992
+It removes emails and phone numbers,
+and ties every answer to its article.
+
+54
+00:03:35,392 --> 00:03:39,992
+Eighty requests in: fifteen
+rejected, five duplicates,
+
+55
+00:03:40,592 --> 00:03:42,092
+fifty golden pairs.
+
+56
+00:03:43,192 --> 00:03:47,442
+To check an edit, Golden Set
+compares the facts in each answer,
+
+57
+00:03:47,492 --> 00:03:52,692
+the numbers, money and durations,
+with the old and the new article.
+
+58
+00:03:52,892 --> 00:03:56,692
+No language model of our own runs here,
+
+59
+00:03:57,192 --> 00:04:00,992
+so it costs nothing and gives
+the same result every time.
+
+60
+00:04:01,292 --> 00:04:03,294
+It works without Rovo too.
+
+61
+00:04:04,294 --> 00:04:11,994
+Other Codegeist entrants installed it on
+their own sites and got the same numbers.
+
+62
+00:04:12,294 --> 00:04:15,494
+Every number in this video is in the repo,
+
+63
+00:04:16,394 --> 00:04:18,494
+with the file behind it.
+
+64
+00:04:18,794 --> 00:04:21,794
+Evaluations give you a test runner.
+
+65
+00:04:22,394 --> 00:04:29,794
+Golden Set gives you the test set, and
+tells you which tests each edit can break.

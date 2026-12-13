@@ -125,6 +125,18 @@ describe('computeImpact', () => {
   });
 });
 
+describe('second example (node tools/demo.mjs --edit delivery)', () => {
+  test('Delivery times $75 -> $100: 8 affected, 2 likely outdated', () => {
+    const seed = JSON.parse(readFileSync(new URL('../seed/northwind.json', import.meta.url), 'utf8'));
+    const { selected } = selectGoldenSet(seed.requests, seed.articles);
+    const page = seed.articles.find((a) => a.title === 'Delivery times');
+    const ids = new Set(pairsByPage(selected).get(page.pageId));
+    const impact = computeImpact(selected.filter((p) => ids.has(p.id)), diffArticle(page.body, page.body.replace('$75', '$100')));
+    expect(impact.counts).toEqual({ affected: 8, outdated: 2, recheck: 6 });
+    expect(impact.affected.filter((a) => a.status === 'likely_outdated').map((a) => a.id).sort()).toEqual(['NW-124', 'NW-128']);
+  });
+});
+
 describe('suggestFix', () => {
   const d = diffArticle(RETURNS, edit('30 days', '14 days'));
   test('swaps the number and keeps the wording', () => {
