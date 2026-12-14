@@ -37,7 +37,7 @@ If the page says "Installation failed" in Jira, wait a minute and try again. We 
 7. In Confluence, the line under the article title shows the Golden Set count: "Golden Set: 8 of 12 answers may be outdated". Look at it now. Then come back to Golden Set and rewrite the smartwatch answer with **Edit**: it moves to Re-check, and the Confluence line drops to "7 of 12".
 8. Press **Download re-test CSV** if you want the dataset, then **Apply 6 suggested answers and accept edit** (8 outdated, minus the 2 that need a person). A green line confirms "6 answers updated"; section 3 goes back to "No article has changed", and the Confluence line now says "Golden Set: 12 answers depend on this page". **Put it back to 30 days** stays available, so you can run the edit again.
 
-9. Optional, to see that the result is not tuned to one example: make a second edit by hand. Open the demo article **Delivery times** in Confluence, change "Orders over $75 ship free." to "Orders over $100 ship free." and publish. About half a minute later the line under the title says "Golden Set: 2 of 8 answers may be outdated". Without a site you get the same numbers from `node tools/demo.mjs --edit delivery`, or in the browser at https://dmitriytopka.github.io/golden-set/try/. Change the page back to $75 when you are done: **Remove demo data** only resets Returns policy.
+9. Optional, to see that the result is not tuned to one example: make a second edit by hand. Open the demo article **Delivery times** in Confluence, change "Orders over $75 ship free." to "Orders over $100 ship free." and publish. About half a minute later the line under the title says "Golden Set: 2 of 8 answers may be outdated". Without a site you get the same numbers from `node tools/demo.mjs --edit delivery`, or in the browser at https://dmitriytopka.github.io/golden-set/try/. Change the page back to $75 when you are done. The line under the title can keep showing "2 of 8" for a couple of minutes after that, while Golden Set in Jira already says "No article has changed"; it then goes back to "8 answers depend on this page" on its own. Note: **Remove demo data** only resets Returns policy.
 
 ### With Rovo (optional)
 
@@ -51,7 +51,7 @@ Do this before you remove the demo data: **Remove demo data** clears the golden 
 
 ### When you are done
 
-Press **Remove demo data** in section 2, then press it again when it says "Click again to delete the 80 demo requests". It takes about half a minute, deletes the 80 demo requests, puts Returns policy back to 30 days and clears the golden set. The 6 help articles stay in Confluence (Golden Set has no right to delete pages); delete them there if you don't need them.
+Press **Remove demo data** in section 2, then press it again when it says "Click again to delete the 80 demo requests". It takes about a minute, deletes the 80 demo requests, puts Returns policy back to 30 days and clears the golden set. The 6 help articles stay in Confluence (Golden Set has no right to delete pages); delete them there if you don't need them.
 
 ## Demo data
 
