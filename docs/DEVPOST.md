@@ -15,9 +15,19 @@ See which support answers break when you edit a help article. It predicted which
 - Category: Apps for Business Teams (support teams).
 - Bonus prize: Best Agents - Rovo/Assignable agents (rovo:agent module with four rovo:action modules). The same four actions are also exposed as an MCP server (rovo:mcp); the submission form allows one bonus.
 
+**Category:** Apps for Business Teams. **Bonus:** Best Agents (Rovo).
+
 ## In one minute
 
-**Your Rovo eval set silently rots when a KB article changes.** Someone edits Returns policy from 30 days to 14, and every test answer that still says 30 days now grades your agent against the old rule. Golden Set tells you which ones, before a customer or an evaluation run finds out.
+**Your Rovo eval set silently rots when a KB article changes.** Someone edits Returns policy from 30 days to 14, and every test answer that still says 30 days now grades your agent against the old rule. Golden Set tells you which ones, before a customer or an evaluation run finds out. For a support lead that means refunds: an agent that still says 30 days promises returns on day 20 that you then either refuse or pay against your own policy.
+
+## Judging criteria at a glance
+
+- **Technological Implementation.** Not one demo path: two different edits give different results (30 -> 14 days: 8 of 12 outdated; free over $75 -> $100: 2 of 8), on your site, in the browser page or with `node tools/demo.mjs`. Deterministic core, 143 unit tests, CI on every push. Permission checks run as the person using the page, so nobody sees a pair for a request or page they could not open.
+- **Design.** One queue page in Jira Service Management, a count under the article in Confluence, a Rovo agent and an MCP server, all over the same golden set. When a new number would flip the verdict, the app marks the answer Needs a person instead of guessing.
+- **Potential Impact.** For support leads whose help center is mostly policy articles. Rovo Evaluations on the same 12 questions: 92% before the edit, 33% after it, 75% after the suggested fixes. The 8 that failed are the 8 Golden Set flagged before the run.
+- **Innovation/Idea.** Test impact analysis for a help center: the tests come from requests you already solved, and an article edit tells you which of them will fail before you run them.
+- **Presentation.** A 4:32 video with the whole path on a live site, a judges' guide checked on a fresh install on 14 December, and a page you can try without installing.
 
 **Who it is for.** Support leads and knowledge base owners on Jira Service Management and Confluence, with or without a Rovo agent answering customers. Teams of 5 to 50 agents whose help center is mostly policy articles (returns, refunds, warranties, delivery), where one edited number changes dozens of answers at once.
 
